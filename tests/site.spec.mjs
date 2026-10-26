@@ -139,7 +139,7 @@ test("about page presents awards and leadership with launch-ready wording", asyn
   assert.match(html, /Summer Session Dean(?:'|&#39;)s List, UBC, 2022-2024 Winter Session/);
   assert.match(html, /Go Global International Learning Programs Award, UBC, Summer 2024/);
   assert.match(html, /three AI-literacy workshops/);
-  assert.match(html, /60\+ participants/);
+  assert.match(html, /100\+ participants/);
   assert.doesNotMatch(html, /entries from the CV/);
   assert.doesNotMatch(html, /listed in the CV/);
   assert.doesNotMatch(html, /exact session wording/);

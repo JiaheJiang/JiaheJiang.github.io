@@ -3,7 +3,7 @@ export const education = [
     title: "Bachelor of Computer Science",
     org: "University of British Columbia",
     date: "Expected December 2026",
-    detail: "Computer Science undergraduate. GPA attribution should be confirmed before publishing."
+    detail: "Computer Science undergraduate. Cumulative GPA: 4.10/4.33."
   },
   {
     title: "Globex Julmester Program",
@@ -51,7 +51,7 @@ export const experience = [
     date: "September 2025-April 2026",
     bullets: [
       "Supported PointQuest access-control work and collaboration with educators.",
-      "Led AI-literacy workshops reaching more than 60 participants."
+      "Led three AI-literacy workshops for 100+ participants."
     ],
     href: "/about/#awards-leadership"
   },
@@ -60,7 +60,7 @@ export const experience = [
     org: "Sanofi",
     date: "September 2024-August 2025",
     bullets: [
-      "Supported manufacturing systems and validation of more than 100 technology peripherals.",
+      "Supported manufacturing systems and GxP-compliant qualification and validation of 500+ pharmaceutical technology peripherals.",
       "Built Power BI monitoring dashboards for operational visibility."
     ]
   }
@@ -71,7 +71,7 @@ export const awards = [
   "Summer Session Dean's List, UBC, 2025-2026 Winter Session.",
   "Go Global International Learning Programs Award, UBC, Summer 2024.",
   "Summer Session Dean's List, UBC, 2022-2024 Winter Session.",
-  "Led three AI-literacy workshops for 60+ participants, supporting practical understanding of generative AI tools and responsible use."
+  "Led three AI-literacy workshops for 100+ participants, supporting practical understanding of generative AI tools and responsible use."
 ];
 
 export const skillGroups = [
