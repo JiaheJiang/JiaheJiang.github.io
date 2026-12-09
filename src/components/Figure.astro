@@ -1,19 +1,10 @@
 ---
-type Kind =
-  | "signal"
-  | "spectrum"
-  | "workflow"
-  | "graph"
-  | "grid"
-  | "orbit"
-  | "biofusion"
-  | "deconvolution"
-  | "iodine";
+import type { FigureKind } from "../data/research";
 
 const { label, caption, kind } = Astro.props as {
   label: string;
   caption: string;
-  kind: Kind;
+  kind: FigureKind;
 };
 
 const c = {
@@ -29,14 +20,14 @@ const c = {
   panel: "#F1ECFB"
 };
 
-const topicLabel: Record<Kind, string> = {
+const topicLabel: Record<FigureKind, string> = {
   signal: "DeepEP-AFDM",
   spectrum: "LCMA",
-  workflow: "LC-MS auto",
-  graph: "HBGTLRR",
-  grid: "Robustness",
-  orbit: "DGZC-OFDM",
-  biofusion: "DMFMDA",
+  workflow: "META-Flow",
+  graph: "Multi-view clustering",
+  grid: "Power-grid resilience",
+  orbit: "ZC-OFDM",
+  biofusion: "Multimodal fusion",
   deconvolution: "DIA",
   iodine: "IodoFinder"
 };
@@ -56,8 +47,8 @@ const topicLabel: Record<Kind, string> = {
         {[
           ["AFDM", 122, 145],
           ["EP", 282, 280],
-          ["PriorNet", 405, 136],
-          ["DampNet", 505, 282]
+          ["priors", 405, 136],
+          ["damping", 505, 282]
         ].map(([text, x, y]) => (
           <g>
             <rect x={Number(x) - 54} y={Number(y) - 28} width="108" height="56" rx="10" fill={c.panel} stroke={c.lineStrong}></rect>
@@ -75,8 +66,7 @@ const topicLabel: Record<Kind, string> = {
         <rect x="295" y="162" width="130" height="138" rx="14" fill={c.surface} stroke={c.lineStrong}></rect>
         <text x="188" y="127" text-anchor="middle" fill={c.muted} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">RGB</text>
         <text x="514" y="127" text-anchor="middle" fill={c.muted} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">IR</text>
-        <text x="360" y="223" text-anchor="middle" fill={c.ink} font-size="18" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">ISRA</text>
-        <text x="360" y="247" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">GCF</text>
+        <text x="360" y="234" text-anchor="middle" fill={c.ink} font-size="18" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">LCMA</text>
         {[0, 1, 2].map((row) => (
           <g>
             <path d={`M132 ${180 + row * 45} H244`} stroke={row === 1 ? c.accent : c.accent2} stroke-width="6" stroke-linecap="round"></path>
@@ -92,14 +82,14 @@ const topicLabel: Record<Kind, string> = {
     {kind === "workflow" && (
       <g>
         {[
-          ["Watch", 120],
-          ["Convert", 250],
-          ["Process", 380],
-          ["QC", 510]
+          ["monitoring", 120],
+          ["alignment", 250],
+          ["quality alerts", 380],
+          ["recalibration", 510]
         ].map(([text, x], index) => (
           <g>
             <rect x={Number(x) - 48} y="198" width="96" height="70" rx="12" fill={index % 2 ? c.panel : c.surface} stroke={c.lineStrong}></rect>
-            <text x={x} y="240" text-anchor="middle" fill={c.ink} font-size="17" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">{text}</text>
+            <text x={x} y="240" text-anchor="middle" fill={c.ink} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">{text}</text>
             {index < 3 && <path d={`M${Number(x) + 52} 233 H${Number(x) + 78}`} stroke={c.accent} stroke-width="4" stroke-linecap="round"></path>}
           </g>
         ))}
@@ -128,8 +118,8 @@ const topicLabel: Record<Kind, string> = {
           </g>
         ))}
         <rect x="249" y="205" width="170" height="74" rx="14" fill={c.panel} stroke={c.lineStrong}></rect>
-        <text x="334" y="236" text-anchor="middle" fill={c.ink} font-size="17" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">TNN</text>
-        <text x="334" y="258" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">consensus graph</text>
+        <text x="334" y="236" text-anchor="middle" fill={c.ink} font-size="17" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">high-order</text>
+        <text x="334" y="258" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">bipartite graph</text>
       </g>
     )}
 
@@ -155,8 +145,8 @@ const topicLabel: Record<Kind, string> = {
         ))}
         <path d="M140 150 L232 191 L324 150 L416 232 L508 314 M232 314 L324 273 L416 150" fill="none" stroke={c.accent} stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
         <rect x="538" y="176" width="70" height="112" rx="12" fill={c.panel} stroke={c.lineStrong}></rect>
-        <text x="573" y="222" text-anchor="middle" fill={c.ink} font-size="15" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">attack</text>
-        <text x="573" y="246" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">compare</text>
+        <text x="573" y="222" text-anchor="middle" fill={c.ink} font-size="15" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">simulated</text>
+        <text x="573" y="246" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">outages</text>
       </g>
     )}
 
@@ -171,7 +161,7 @@ const topicLabel: Record<Kind, string> = {
         {[208, 274, 340, 406, 472].map((x, index) => (
           <rect x={x} y={318 - index * 15} width="36" height={16 + index * 8} rx="6" fill={index % 2 ? c.accent2 : c.panel} stroke={c.lineStrong}></rect>
         ))}
-        <text x="360" y="366" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">pilot assignment - BER - ranging</text>
+        <text x="360" y="366" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">pilot optimization · ranging RMSE</text>
       </g>
     )}
 
@@ -184,14 +174,12 @@ const topicLabel: Record<Kind, string> = {
         <path d="M224 183 H306 M224 279 H306" stroke={c.accent} stroke-width="4" stroke-linecap="round"></path>
         <rect x="306" y="132" width="140" height="72" rx="14" fill={c.surface} stroke={c.lineStrong}></rect>
         <rect x="306" y="254" width="140" height="72" rx="14" fill={c.surface} stroke={c.lineStrong}></rect>
-        <text x="376" y="165" text-anchor="middle" fill={c.ink} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">Consensus</text>
-        <text x="376" y="188" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">Subspace</text>
-        <text x="376" y="287" text-anchor="middle" fill={c.ink} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">Specific</text>
-        <text x="376" y="310" text-anchor="middle" fill={c.muted} font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">Subspace</text>
+        <text x="376" y="175" text-anchor="middle" fill={c.ink} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">miRNA</text>
+        <text x="376" y="296" text-anchor="middle" fill={c.ink} font-size="16" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">disease</text>
         <path d="M446 168 C496 169 512 198 532 223 M446 290 C500 286 514 252 532 223" stroke={c.accent2} stroke-width="4" fill="none" stroke-linecap="round"></path>
         <rect x="532" y="184" width="96" height="78" rx="14" fill={c.accent} stroke={c.accent}></rect>
-        <text x="580" y="216" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">DA</text>
-        <text x="580" y="239" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">refine</text>
+        <text x="580" y="216" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700">GAT-based</text>
+        <text x="580" y="239" text-anchor="middle" fill="#FFFFFF" font-size="13" font-family="Source Sans 3, Segoe UI, sans-serif">fusion</text>
       </g>
     )}
 
@@ -208,7 +196,7 @@ const topicLabel: Record<Kind, string> = {
         <path d="M300 231 H414" stroke={c.accent} stroke-width="4" stroke-linecap="round"></path>
         <path d="M414 231 L400 223 M414 231 L400 239" stroke={c.accent} stroke-width="4" stroke-linecap="round"></path>
         <text x="195" y="336" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">co-eluting</text>
-        <text x="525" y="336" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">resolved features</text>
+        <text x="525" y="336" text-anchor="middle" fill={c.muted} font-size="14" font-family="Source Sans 3, Segoe UI, sans-serif">DIA deconvolution</text>
       </g>
     )}
 

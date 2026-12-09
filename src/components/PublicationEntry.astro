@@ -7,19 +7,26 @@ const { publication } = Astro.props as { publication: Publication };
 <article class="publication" id={publication.id}>
   <div>
     <p class="publication-title">{publication.title}</p>
-    <p>
+    <p class="publication-authors">
       {publication.authors.map((author, index) => (
         <>
-          {author === "Jiahe Jiang" ? <strong>{author}</strong> : <span>{author}</span>}
-          {index < publication.authors.length - 1 ? ", " : ""}
+          {index > 0 && (index === publication.authors.length - 1 ? ", & " : ", ")}
+          {author === "Jiang, J." ? <strong>{author}</strong> : <span>{author}</span>}
         </>
       ))}
+      { ` (${publication.year}).` }
     </p>
-    <p class="metadata">{publication.venue}, {publication.year} · {publication.type}</p>
+    <p class="metadata">
+      {publication.citation}
+      {publication.arxiv && (
+        <><a href={`https://arxiv.org/abs/${publication.arxiv}`}>arXiv:{publication.arxiv}</a> ({publication.note}).</>
+      )}
+    </p>
   </div>
-  <p class="publication-overview">{publication.overview}</p>
-  <div class="link-row">
-    {publication.doi && <a href={`https://doi.org/${publication.doi}`}>DOI {publication.doi}</a>}
-  </div>
-  {publication.note && <p class="metadata">{publication.note}</p>}
+  {publication.doi && (
+    <div class="link-row">
+      <a href={`https://doi.org/${publication.doi}`}>DOI {publication.doi}</a>
+      <span class="metadata">DOI link outside the CV</span>
+    </div>
+  )}
 </article>

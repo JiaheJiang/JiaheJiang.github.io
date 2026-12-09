@@ -1,0 +1,22 @@
+---
+import type { Experience } from "../data/experience";
+
+const { items } = Astro.props as { items: Experience[] };
+---
+
+<div class="timeline">
+  {items.map((item) => (
+    <article class="timeline-item">
+      <time>{item.date}</time>
+      <div>
+        <h3>{item.title}</h3>
+        <p><strong>{item.org}</strong></p>
+        <p class="metadata">{item.location}</p>
+        <ul>
+          {item.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+        {item.href && <a href={item.href}>Related work</a>}
+      </div>
+    </article>
+  ))}
+</div>

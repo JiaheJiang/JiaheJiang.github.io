@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import profilePhoto from "../assets/jiahe-profile.jpg";
-import { awards, education } from "../data/experience";
+import { awards, education, languages, skillGroups, volunteerExperience } from "../data/experience";
+import { cvUrl, degree, profile, researchInterests } from "../data/profile";
 
 const funFacts = [
   {
@@ -23,10 +25,7 @@ const funFacts = [
 ];
 ---
 
-<BaseLayout
-  title="About"
-  description="A personal introduction to Jiahe Jiang, a Computer Science undergraduate at UBC in Vancouver."
->
+<BaseLayout title="About" description={profile.description}>
   <header class="page-header">
     <p class="eyebrow">About</p>
     <h1>A little more about me</h1>
@@ -42,20 +41,20 @@ const funFacts = [
             sizes="(max-width: 820px) calc(100vw - 4rem), 360px"
           />
         </div>
-        <p class="metadata">UBC Computer Science · Vancouver, BC</p>
+        <p class="metadata">{degree.org} · {profile.location}</p>
       </aside>
       <article class="prose">
-        <p>
-          I'm Jiahe, a Computer Science undergraduate at UBC in Vancouver. I enjoy building
-          things, learning new skills, and exploring new places and ideas. Outside of school and
-          research, I try to keep life interesting with games, sports, and whatever new hobby I
-          decide to pick up next.
-        </p>
+        <p>{degree.title}, {degree.org}</p>
+        <h2>Research Interests</h2>
+        <p>{researchInterests}</p>
+        <p><a href={cvUrl} download>Download CV (PDF)</a></p>
       </article>
     </div>
   </section>
   <section class="section" id="outside-work">
     <h2>Outside of work</h2>
+    <p class="metadata">Personal interests outside the CV</p>
+    <p class="prose">I enjoy building things, learning new skills, and exploring new places and ideas. Outside of school and research, I try to keep life interesting with games, sports, and whatever new hobby I decide to pick up next.</p>
     <div class="fun-facts">
       {funFacts.map((fact) => (
         <article class="fun-fact">
@@ -77,16 +76,37 @@ const funFacts = [
           <div>
             <h3>{item.title}</h3>
             <p>{item.org}</p>
-            <p class="metadata">{item.detail}</p>
+            {item.detail && <p class="metadata">{item.detail}</p>}
           </div>
         </article>
       ))}
     </div>
   </section>
   <section class="section" id="awards-leadership">
-    <h2>Awards and leadership</h2>
+    <h2>Awards</h2>
     <ul class="prose">
-      {awards.map((award) => <li>{award}</li>)}
+      {awards.map((award) => <li>{award.title} · {award.session}</li>)}
+    </ul>
+  </section>
+  <section class="section" id="volunteer">
+    <h2>Volunteer Experience</h2>
+    <ExperienceTimeline items={volunteerExperience} />
+  </section>
+  <section class="section" id="skills">
+    <h2>Skills</h2>
+    <div class="interest-list">
+      {skillGroups.map((group) => (
+        <div class="interest-item">
+          <h3>{group.title}</h3>
+          <p>{group.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section" id="languages">
+    <h2>Languages</h2>
+    <ul class="prose">
+      {languages.map((language) => <li>{language}</li>)}
     </ul>
   </section>
 </BaseLayout>

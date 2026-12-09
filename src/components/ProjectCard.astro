@@ -12,9 +12,8 @@ const { project } = Astro.props as { project: Project };
   <ul class="tag-list" aria-label={`${project.title} technologies`}>
     {project.technologies.slice(0, 3).map((tech) => <li>{tech}</li>)}
   </ul>
-  {project.links.length > 0 && (
-    <div class="card-actions">
-      {project.links.map((link) => <a href={link.href}>{link.label}</a>)}
-    </div>
-  )}
+  <div class="card-actions">
+    <a href={`/projects/${project.slug}/`}>Project details</a>
+    {project.links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </div>
 </article>

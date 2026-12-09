@@ -1,6 +1,6 @@
 ---
 import Header from "../components/Header.astro";
-import { profile } from "../data/profile";
+import { cvUrl, degree, profile, researchInterests } from "../data/profile";
 import "../styles/global.css";
 
 const {
@@ -8,7 +8,7 @@ const {
   description = profile.description
 } = Astro.props as { title?: string; description?: string };
 
-const pageTitle = title === profile.name ? `${profile.name} | ${profile.positioning}` : `${title} | ${profile.name}`;
+const pageTitle = title === profile.name ? `${profile.name} | ${degree.title}` : `${title} | ${profile.name}`;
 const canonical = new URL(Astro.url.pathname, profile.siteUrl).toString();
 const personSchema = Astro.url.pathname === "/" ? {
   "@context": "https://schema.org",
@@ -16,7 +16,10 @@ const personSchema = Astro.url.pathname === "/" ? {
   name: profile.name,
   email: profile.email,
   url: profile.siteUrl,
-  sameAs: [profile.github, profile.orcid, profile.linkedin]
+  description: profile.description,
+  knowsAbout: researchInterests,
+  sameAs: [profile.orcid],
+  subjectOf: { "@type": "DigitalDocument", url: new URL(cvUrl, profile.siteUrl).href }
 } : {
   "@context": "https://schema.org",
   "@type": "Person",

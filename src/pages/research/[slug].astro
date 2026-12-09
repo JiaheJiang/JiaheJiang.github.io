@@ -15,44 +15,55 @@ const relatedPublications = publications.filter((publication) =>
 );
 ---
 
-<BaseLayout title={item.shortTitle} description={item.summary}>
+<BaseLayout title={item.shortTitle} description={item.legacy ? "Research entry outside the CV." : item.statements[0]}>
   <header class="page-header">
-    <p class="eyebrow">{item.affiliation} · {item.dates}</p>
+    <p class="eyebrow">{item.legacy ? "Outside the CV" : `${item.appointment.org} · ${item.appointment.date}`}</p>
     <h1>{item.title}</h1>
-    <p class="lead">{item.description}</p>
+    {item.legacy && <p class="lead">This project and its details require confirmation.</p>}
   </header>
   <section class="section">
     <div class="split">
       <aside>
-        <Figure {...item.visual} />
+        {item.visual && <Figure {...item.visual} />}
         <div class="card">
           <p class="eyebrow">Context</p>
-          <p><strong>Role:</strong> {item.role}</p>
-          <p><strong>Status:</strong> {item.stage}</p>
+          {item.legacy ? (
+            <>
+              <p>Previously listed under Huan Lab, UBC Chemistry.</p>
+              <p>Previously listed as a Research assistant project, January 2026-Present.</p>
+            </>
+          ) : (
+            <>
+              <p>{item.appointment.title}</p>
+              <p class="metadata">{item.appointment.location}</p>
+            </>
+          )}
           <ul class="tag-list">
             {item.topics.map((topic) => <li>{topic}</li>)}
           </ul>
         </div>
       </aside>
       <article class="prose">
-        <h2>Overview</h2>
-        <p>{item.summary}</p>
-        <h2>My contribution</h2>
-        <ul>
-          {item.contribution.map((point) => <li>{point}</li>)}
-        </ul>
-        <h2>Technical contribution</h2>
-        <p>{item.method}</p>
-        <h2>Approach</h2>
-        <p>{item.approach}</p>
-        <h2>Evidence</h2>
-        <ul>
-          {item.evidence.map((point) => <li>{point}</li>)}
-        </ul>
-        <h2>Limitations</h2>
-        <ul>
-          {item.limitations.map((point) => <li>{point}</li>)}
-        </ul>
+        {item.legacy ? (
+          <>
+            <p>{item.statements[0]}</p>
+            {item.legacy.sections.map(({ title, paragraphs }) => (
+              <>
+                <h2>{title}</h2>
+                {paragraphs.length === 1 ? <p>{paragraphs[0]}</p> : (
+                  <ul>{paragraphs.map((paragraph) => <li>{paragraph}</li>)}</ul>
+                )}
+              </>
+            ))}
+          </>
+        ) : (
+          <>
+            <h2>Research contribution</h2>
+            <ul>
+              {item.statements.map((point) => <li>{point}</li>)}
+            </ul>
+          </>
+        )}
         {item.resources.length > 0 && (
           <>
             <h2>Resources</h2>

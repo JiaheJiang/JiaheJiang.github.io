@@ -15,9 +15,9 @@ const isCurrent = (href: string) =>
           <li>
             <a
               href={item.href}
-              aria-current={!item.external && isCurrent(item.href) ? "page" : undefined}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
+              aria-current={!item.newTab && isCurrent(item.href) ? "page" : undefined}
+              target={item.newTab ? "_blank" : undefined}
+              rel={item.newTab ? "noopener noreferrer" : undefined}
             >
               {item.label}
             </a>
@@ -33,9 +33,9 @@ const isCurrent = (href: string) =>
             <li>
               <a
                 href={item.href}
-                aria-current={!item.external && isCurrent(item.href) ? "page" : undefined}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
+                aria-current={!item.newTab && isCurrent(item.href) ? "page" : undefined}
+                target={item.newTab ? "_blank" : undefined}
+                rel={item.newTab ? "noopener noreferrer" : undefined}
               >
                 {item.label}
               </a>

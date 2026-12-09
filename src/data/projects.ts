@@ -1,3 +1,11 @@
+import { huanResearch, leleResearch, pointQuest } from "./experience";
+
+export const cvProjects = [
+  { id: "meta-flow", title: "META-Flow", summary: huanResearch.metaFlow, href: "/research/lc-ms-automation/" },
+  { id: "pointquest", title: "UBC PointQuest platform", summary: pointQuest, href: "/experience/#work" },
+  { id: "power-grid", title: "Streamlit platform for power-grid resilience analysis", summary: leleResearch.platform, href: "/research/power-grid-robustness/" }
+];
+
 export type Project = {
   slug: string;
   title: string;
@@ -11,7 +19,6 @@ export type Project = {
   verification: string[];
   limitations: string[];
   links: { label: string; href: string }[];
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -38,8 +45,7 @@ export const projects: Project[] = [
       "No claims are made about profitable trading performance.",
       "External data availability and market conditions are outside the static website."
     ],
-    links: [{ label: "Code", href: "https://github.com/JiaheJiang/quant-trader" }],
-    featured: true
+    links: [{ label: "Code", href: "https://github.com/JiaheJiang/quant-trader" }]
   },
   {
     slug: "w-network",
@@ -63,8 +69,7 @@ export const projects: Project[] = [
       "No deployment or production usage claim is included.",
       "Privacy and moderation requirements would need deeper work before public operation."
     ],
-    links: [{ label: "Code", href: "https://github.com/JiaheJiang/W-Network" }],
-    featured: true
+    links: [{ label: "Code", href: "https://github.com/JiaheJiang/W-Network" }]
   },
   {
     slug: "cosmetic-warehouse",

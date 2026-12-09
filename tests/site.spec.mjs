@@ -48,6 +48,7 @@ test("build emits the expected visitor routes", async () => {
     "research/iodofinder/index.html",
     "research/lc-ms-automation/index.html",
     "research/power-grid-robustness/index.html",
+    "research/hisa/index.html",
     "publications/index.html",
     "projects/index.html",
     "projects/quant-trader/index.html",
@@ -67,7 +68,9 @@ test("build emits the expected visitor routes", async () => {
 test("homepage presents the planned positioning and primary journeys", async () => {
   const html = await readBuiltPage("/");
   assert.match(html, /Jiahe Jiang/);
-  assert.match(html, /Machine learning, signal processing, and scientific software/);
+  assert.match(html, /Bachelor of Science in Computer Science/);
+  assert.match(html, /multimodal and graph representation learning/);
+  assert.match(html, /href="\/files\/Jiahe_Fall_2026_CV\.pdf"/);
   assert.match(html, /Explore research/);
   assert.match(html, /View CV/);
   assert.match(html, /AFDM detection/);
@@ -123,9 +126,11 @@ test("publication page presents source-backed citation metadata", async () => {
   const html = await readBuiltPage("/publications");
   assert.doesNotMatch(html, /Scholarly records/);
   assert.doesNotMatch(html, /Metadata note/);
-  assert.match(html, /Biomedical Signal Processing and Control, 2026/);
-  assert.match(html, /IEEE WCNC Workshops, 2026/);
-  assert.match(html, /Electronics, 2026/);
+  assert.match(html, /Biomedical Signal Processing and Control, 127, Article 111167/);
+  assert.match(html, /IEEE Wireless Communications and Networking Conference Workshops \(WCNCW\)/);
+  assert.match(html, /Article 498/);
+  assert.match(html, /2078–2090/);
+  assert.match(html, /short version accepted at the NeurIPS 2026 Workshop on Neural Network Artifacts as a New Data Modality/);
   assert.match(html, /10\.1109\/LWC\.2025\.3620133/);
   assert.match(html, /10\.1109\/TKDE\.2025\.3603594/);
   assert.doesNotMatch(html, /et al\.\s*,\s*et al\./i);
@@ -133,49 +138,51 @@ test("publication page presents source-backed citation metadata", async () => {
 
 test("about page presents awards and leadership with launch-ready wording", async () => {
   const html = await readBuiltPage("/about");
-  assert.match(html, /Awards and leadership/);
-  assert.match(html, /Work Learn International Undergraduate Research Awards, UBC, Summer 2026/);
-  assert.match(html, /Summer Session Dean(?:'|&#39;)s List, UBC, 2025-2026 Winter Session/);
-  assert.match(html, /Summer Session Dean(?:'|&#39;)s List, UBC, 2022-2024 Winter Session/);
-  assert.match(html, /Go Global International Learning Programs Award, UBC, Summer 2024/);
-  assert.match(html, /three AI-literacy workshops/);
-  assert.match(html, /100\+ participants/);
-  assert.doesNotMatch(html, /entries from the CV/);
-  assert.doesNotMatch(html, /listed in the CV/);
-  assert.doesNotMatch(html, /exact session wording/);
+  assert.match(html, /<h2>Awards<\/h2>/);
+  assert.match(html, /Cumulative GPA: 87\.3\/100/);
+  assert.match(html, /Work Learn International Undergraduate Research Award, UBC/);
+  assert.match(html, /2025–2026 Winter Session/);
+  assert.match(html, /2022–2024 Winter Sessions/);
+  assert.match(html, /Go Global International Learning Programs Award, UBC/);
+  assert.match(html, /Outstanding International Student Award, UBC/);
+  assert.match(html, /Senior Student Mentor/);
+  assert.match(html, /Hubei Provincial Red Cross Society/);
+  assert.match(html, /generative models \(VAEs, diffusion\), Bayesian inference/);
+  assert.match(html, /Chinese: Native proficiency/);
+  assert.match(html, /Personal interests outside the CV/);
 });
 
 test("research pages include document-grounded technical details and polished visuals", async () => {
   const researchHtml = await readBuiltPage("/research");
-  assert.match(researchHtml, /Decoupled Multimodal Fusion/);
+  assert.match(researchHtml, /Decoupled multimodal fusion/);
   assert.match(researchHtml, /ZC-OFDM/);
   assert.doesNotMatch(researchHtml, /placeholder/i);
 
   const afdmHtml = await readBuiltPage("/research/afdm-detection");
-  assert.match(afdmHtml, /PriorNet/);
-  assert.match(afdmHtml, /DampNet/);
-  assert.match(afdmHtml, /10x/);
+  assert.match(afdmHtml, /learned priors and damping/);
+  assert.match(afdmHtml, /∼10× over classical EP/);
 
   const multispectralHtml = await readBuiltPage("/research/multispectral-detection");
-  assert.match(multispectralHtml, /inter-modality spatial-reduction attention/);
-  assert.match(multispectralHtml, /Gated Coupled Filter/);
+  assert.match(multispectralHtml, /Contributed to experiments on three multispectral detection benchmarks/);
+  assert.doesNotMatch(multispectralHtml, /corresponding author/);
 
   const clusteringHtml = await readBuiltPage("/research/multi-view-clustering");
-  assert.match(clusteringHtml, /tensor nuclear norm/);
-  assert.match(clusteringHtml, /YouTubeFace50/);
+  assert.match(clusteringHtml, /5\.6-point ACC improvement over ESTMC on YouTubeFace50/);
 
   const mirnaHtml = await readBuiltPage("/research/decoupled-mirna-disease");
-  assert.match(mirnaHtml, /Consensus Subspace/);
-  assert.match(mirnaHtml, /Specific Subspace/);
+  assert.match(mirnaHtml, /2\.05 and 1\.71 percentage points/);
+
+  const hisaHtml = await readBuiltPage("/research/hisa");
+  assert.match(hisaHtml, /1\.2–4\.6% relative to pairwise self-attention/);
 });
 
-test("publication presentation uses concise overviews without case-study framing", async () => {
+test("publication presentation preserves the author order and citation wording from the CV", async () => {
   const htmlFiles = await listHtmlFiles();
   const publicationsHtml = await readBuiltPage("/publications");
 
-  assert.match(publicationsHtml, /Proposes DMFMDA/);
-  assert.match(publicationsHtml, /Introduces DeepEP-AFDM/);
-  assert.match(publicationsHtml, /Presents LCMA/);
+  assert.match(publicationsHtml, /Jiang, J\..*Ding, C\..*Zheng, W\..*Zhai, X\./);
+  assert.match(publicationsHtml, /ZC-OFDM-aided waveform design/);
+  assert.doesNotMatch(publicationsHtml, /Jin, Zixiao|Proposes DMFMDA|Introduces DeepEP-AFDM|Presents LCMA/);
   assert.doesNotMatch(publicationsHtml, /Research case/i);
 
   for (const file of htmlFiles) {
@@ -193,17 +200,35 @@ test("built pages include metadata and valid internal links", async () => {
     assert.match(html, /<title>.+<\/title>/, `${file} missing title`);
     assert.match(html, /<meta name="description"/, `${file} missing description`);
 
-    const internalLinks = [...html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)].map(
-      (match) => match[1],
-    );
-    for (const href of internalLinks) {
-      if (href.startsWith("/files/")) continue;
+    const internalLinks = html.matchAll(/href="(\/[^"#?]*)?(?:\?[^"#]*)?(?:#([^"]+))?"/g);
+    for (const [, href, fragment] of internalLinks) {
+      if (!href && !fragment) continue;
+      if (!href) {
+        assert.ok(html.includes(`id="${fragment}"`), `${file} links to missing #${fragment}`);
+        continue;
+      }
       const target = path.extname(href)
         ? path.join(dist, href.replace(/^\//, ""))
         : href === "/"
           ? path.join(dist, "index.html")
           : path.join(dist, href.replace(/^\//, ""), "index.html");
       assert.equal(await pathExists(target), true, `${file} links to missing ${href}`);
+      if (fragment && target.endsWith(".html")) {
+        assert.ok((await readFile(target, "utf8")).includes(`id="${fragment}"`), `${file} links to missing ${href}#${fragment}`);
+      }
     }
   }
+});
+
+test("all CV links refer to the bundled PDF and About offers a download", async () => {
+  const pdfPath = "/files/Jiahe_Fall_2026_CV.pdf";
+  const pdf = await readFile(path.join(dist, pdfPath.slice(1)));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  for (const file of await listHtmlFiles()) {
+    const html = await readFile(file, "utf8");
+    const pdfLinks = [...html.matchAll(/href="([^"]+\.pdf)"/gi)].map((match) => match[1]);
+    assert.ok(pdfLinks.length >= 2, `${file} is missing CV links in the navigation`);
+    assert.ok(pdfLinks.every((href) => href === pdfPath), `${file} has a stale PDF link`);
+  }
+  assert.match(await readBuiltPage("/about"), /href="\/files\/Jiahe_Fall_2026_CV\.pdf" download/);
 });

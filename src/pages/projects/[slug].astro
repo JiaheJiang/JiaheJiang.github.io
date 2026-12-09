@@ -9,8 +9,9 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<BaseLayout title={project.title} description={project.summary}>
+<BaseLayout title={project.title} description="Portfolio project outside the CV.">
   <header class="page-header">
+    <p class="eyebrow">Outside the CV</p>
     <p class="eyebrow">{project.category} · {project.maturity}</p>
     <h1>{project.title}</h1>
     <p class="lead">{project.summary}</p>
