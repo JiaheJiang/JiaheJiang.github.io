@@ -25,10 +25,3 @@ export const navItems = [
   { href: "/about/", label: "About" },
   { href: cvUrl, label: "CV", newTab: true }
 ];
-
-export const themes = [
-  "multimodal and graph representation learning",
-  "robust and trustworthy AI",
-  "generative models",
-  "applications in scientific discovery and healthcare"
-];

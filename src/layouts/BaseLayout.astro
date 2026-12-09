@@ -5,8 +5,9 @@ import "../styles/global.css";
 
 const {
   title = profile.name,
-  description = profile.description
-} = Astro.props as { title?: string; description?: string };
+  description = profile.description,
+  bodyClass
+} = Astro.props as { title?: string; description?: string; bodyClass?: string };
 
 const pageTitle = title === profile.name ? `${profile.name} | ${degree.title}` : `${title} | ${profile.name}`;
 const canonical = new URL(Astro.url.pathname, profile.siteUrl).toString();
@@ -44,7 +45,7 @@ const personSchema = Astro.url.pathname === "/" ? {
     <meta property="og:url" content={canonical} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header />
     <main id="content">
