@@ -149,7 +149,7 @@ test("about page presents awards and leadership with launch-ready wording", asyn
   assert.match(html, /Hubei Provincial Red Cross Society/);
   assert.match(html, /generative models \(VAEs, diffusion\), Bayesian inference/);
   assert.match(html, /Chinese: Native proficiency/);
-  assert.match(html, /Personal interests outside the CV/);
+  assert.doesNotMatch(html, /Personal interests outside the CV/);
 });
 
 test("research pages include document-grounded technical details and polished visuals", async () => {
