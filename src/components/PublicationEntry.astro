@@ -26,7 +26,6 @@ const { publication } = Astro.props as { publication: Publication };
   {publication.doi && (
     <div class="link-row">
       <a href={`https://doi.org/${publication.doi}`}>DOI {publication.doi}</a>
-      <span class="metadata">DOI link outside the CV</span>
     </div>
   )}
 </article>
